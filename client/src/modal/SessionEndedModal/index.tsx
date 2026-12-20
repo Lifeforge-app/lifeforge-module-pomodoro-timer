@@ -3,7 +3,15 @@ import { useMemo } from 'react'
 
 import { type InferOutput } from '@lifeforge/api'
 import { useModuleTranslation } from '@lifeforge/localization'
-import { Box, Flex, ModalHeader, Stack, Text, WithQuery } from '@lifeforge/ui'
+import {
+  Box,
+  Flex,
+  ModalHeader,
+  SectionHeader,
+  Stack,
+  Text,
+  WithQuery
+} from '@lifeforge/ui'
 
 import { forgeAPI } from '@/manifest'
 
@@ -99,19 +107,12 @@ function SessionEndedModal({
                 <Stack gap="xl" mt="lg">
                   {cycles.map(cycle => (
                     <Box key={`cycle-${cycle}`}>
-                      <Flex align="center" gap="sm" mb="sm">
-                        <Box
-                          bg="custom-500"
-                          height="1.5em"
-                          r="full"
-                          width="4px"
-                        />
-                        <Text as="h3" size="xl" weight="medium">
-                          {t('timer.cycleCount', {
-                            current: cycle.cycleNumber
-                          })}
-                        </Text>
-                      </Flex>
+                      <SectionHeader
+                        mb="sm"
+                        title={t('timer.cycleCount', {
+                          current: cycle.cycleNumber
+                        })}
+                      />
                       <Stack>
                         {cycle.subSessions.map((subSession, idx) => (
                           <SubSessionItem
