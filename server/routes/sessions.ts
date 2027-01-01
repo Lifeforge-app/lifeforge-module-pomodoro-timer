@@ -69,6 +69,7 @@ async function fetchAggregated(
 export const getById = forge
   .query({
     description: 'Get pomodoro session by ID',
+    lockExempt: true,
     input: {
       query: z.object({
         id: z.string()
@@ -101,6 +102,7 @@ export const getById = forge
 export const list = forge
   .query({
     description: 'List all pomodoro sessions',
+    lockExempt: true,
     output: {
       OK: z.array(sessionAggregatedDto)
     }
@@ -171,6 +173,7 @@ export const update = forge
 export const changeStatus = forge
   .mutation({
     description: 'Change status of a pomodoro session',
+    lockExempt: true,
     input: {
       query: z.object({
         id: z.string()

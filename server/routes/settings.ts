@@ -40,6 +40,7 @@ async function serialize<
 export const get = forge
   .query({
     description: 'Get user pomodoro settings',
+    lockExempt: true,
     output: {
       OK: settingsDto
     }
